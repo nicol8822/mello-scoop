@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mello scoop - Tiramisu Live Scoop Cart Service in Penang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FDFBF7;
+            --primary-gold: #C5A059;
+            --primary-gold-hover: #b08d4b;
+            --text-dark: #3A3532;
+            --footer-text: #A68966;
+            --accent-pink: #F7EBE8;
+            --white: #FFFFFF;
+            --border-color: #E6E0D8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-color); font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-dark); line-height: 1.6; font-size: 16.5px; overflow-x: hidden; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 14px 5%; background-color: var(--bg-color); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-bottom: 1px solid var(--border-color); }
+        .logo-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 23px; font-weight: 700; text-transform: lowercase; text-decoration: none; background: linear-gradient(135deg, #DFBE7B 0%, #C5A059 50%, #A07D38 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-dark); font-size: 15.5px; font-weight: 500; transition: color 0.3s; white-space: nowrap; }
+        nav a:hover { color: var(--primary-gold); }
+        .menu-toggle-btn { display: none; background: transparent; border: none; cursor: pointer; font-size: 26px; color: var(--text-dark); }
+
+        .mobile-drawer { position: fixed; top: 60px; right: -240px; width: 240px; height: 100vh; background: var(--white); box-shadow: -5px 0 15px rgba(0,0,0,0.08); transition: right 0.3s ease-in-out; z-index: 99; padding: 15px 0; display: flex; flex-direction: column; }
+        .mobile-drawer.active { right: 0; }
+        .mobile-drawer a { text-decoration: none; color: var(--text-dark); padding: 14px 20px; font-size: 16.5px; font-weight: 500; border-bottom: 1px solid #f9f6f0; }
+        .mobile-drawer a:hover { background-color: var(--accent-pink); color: var(--primary-gold); }
+
+        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; padding: 0 5%; min-height: calc(100vh - 65px); background: linear-gradient(135deg, #FDFBF7 0%, #F7EBE8 100%); }
+        .hero-content h1 { font-size: 46px; margin-bottom: 15px; font-weight: 700; color: #2D2725; line-height: 1.15; }
+        .hero-content .subtitle { font-size: 13.5px; letter-spacing: 1.5px; color: var(--primary-gold); text-transform: uppercase; font-weight: 600; margin-bottom: 12px; display: block; }
+        .hero-content p { font-size: 17.5px; color: #555; margin-bottom: 25px; max-width: 500px; }
+
+        .btn { background-color: var(--primary-gold); color: var(--white); padding: 13px 30px; border: none; border-radius: 28px; font-size: 15.5px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3); }
+        .btn:hover { background-color: var(--primary-gold-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4); }
+
+        .hero-image-wrapper img { width: 100%; max-width: 400px; border-radius: 18px; box-shadow: 0 15px 30px rgba(0,0,0,0.08); display: block; margin: 0 auto; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 5%; }
+        .section-title { text-align: center; font-weight: 700; font-size: 27px; margin-bottom: 8px; color: #2D2725; }
+        .section-desc { text-align: center; color: #777; margin-bottom: 30px; font-size: 15.5px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* Package Cards */
+        .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 35px; }
+        .package-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px 22px; text-align: left; position: relative; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; }
+        .package-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); border-color: var(--primary-gold); }
+        .package-card.popular { border: 2px solid var(--primary-gold); }
+        
+        .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background-color: var(--primary-gold); color: var(--white); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; padding: 4px 12px; border-radius: 20px; font-weight: 600; white-space: nowrap; }
+
+        .pkg-top-title { font-size: 13px; font-weight: 700; color: var(--text-dark); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .package-card .price { font-size: 26px; font-weight: 700; color: var(--text-dark); margin-bottom: 15px; }
+        
+        .package-features-list { list-style: none; padding-left: 0; margin-bottom: 20px; }
+        .package-features-list li { font-size: 14px; color: #555; margin-bottom: 8px; padding-left: 14px; position: relative; }
+        .package-features-list li::before { content: "•"; color: var(--primary-gold); position: absolute; left: 0; font-weight: bold; font-size: 16px; line-height: 1; }
+
+        .select-btn-wrapper { text-align: center; margin-top: auto; }
+        .select-pkg-btn { display: inline-block; width: auto; min-width: 120px; padding: 6px 20px; background-color: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); border-radius: 20px; font-size: 13.5px; font-weight: 600; text-decoration: none; text-align: center; transition: all 0.2s ease; }
+        .select-pkg-btn:hover { background-color: var(--primary-gold); color: var(--white); }
+        .package-card.popular .select-pkg-btn { background-color: var(--primary-gold); color: var(--white); }
+        .package-card.popular .select-pkg-btn:hover { background-color: var(--primary-gold-hover); }
+
+        /* Flavor Cards */
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 35px; align-items: stretch; }
+        .info-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 14px; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; }
+        .info-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); border-color: var(--primary-gold); }
+        .info-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+        .info-card h4 { font-size: 17.5px; color: #2D2725; font-weight: 700; white-space: nowrap; }
+        .price-tag { font-size: 13.5px; font-weight: 600; color: var(--primary-gold); white-space: nowrap; }
+        .info-card.featured { border: 2px solid var(--primary-gold); }
+        .info-card p { font-size: 14.5px; color: #555; margin-bottom: 0px; }
+        
+        .note { font-size: 9.5px; color: #888; font-style: italic; margin-top: 6px; }
+
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 35px; }
+        .feature-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 14px; padding: 24px 26px; }
+        .feature-card h4 { font-size: 18.5px; margin-bottom: 14px; color: #2D2725; font-weight: 700; }
+        .feature-card ul { list-style: none; padding-left: 0; }
+        .feature-card ul li { font-size: 14.5px; color: #555; margin-bottom: 10px; padding-left: 22px; position: relative; }
+        .feature-card ul li::before { content: "✓"; color: var(--primary-gold); position: absolute; left: 0; font-weight: bold; font-size: 15.5px; }
+
+        .addons-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .addon-item { background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .addon-item div { flex: 1; }
+        .addon-item strong { font-size: 14.5px; color: #2D2725; }
+        .addon-item span { font-weight: 600; color: var(--primary-gold); font-size: 14.5px; white-space: nowrap; }
+
+        .merch-section { background-color: #FAF6EE; padding: 60px 5%; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); margin: 40px 0; }
+        .merch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; max-width: 1000px; margin: 0 auto; }
+        .merch-image img { width: 100%; max-width: 320px; border-radius: 18px; display: block; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        .merch-content h3 { font-weight: 700; font-size: 29px; margin-bottom: 8px; color: #2D2725; }
+        .merch-content .badge { background-color: var(--primary-gold); color: var(--white); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 15px; font-weight: 600; display: inline-block; margin-bottom: 10px; }
+        .merch-content p { font-size: 15.5px; color: #555; margin-bottom: 15px; }
+
+        /* ==========================================================
+           Meet Mello & Our Live Cart 模块
+           ========================================================== */
+        .ip-showcase-section { background-color: var(--accent-pink); padding: 50px 5%; text-align: center; border-radius: 14px; margin: 30px 5%; }
+        .ip-content { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 25px; }
+        
+        .video-container { 
+            width: 100%; 
+            max-width: 308.7px; 
+            margin: 0; 
+            overflow: hidden; 
+            border-radius: 20px; 
+            background: #fff; 
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08); 
+            animation: motionZoomIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .ip-speech { 
+            background: var(--white); 
+            padding: 22px 26px; 
+            border-radius: 16px; 
+            max-width: 380px; 
+            text-align: left; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06); 
+            font-size: 15px; 
+            color: #555;
+            line-height: 1.55;
+            position: relative;
+            animation: motionSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        
+        .ip-speech::before {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 9px 9px 9px 0;
+            border-style: solid;
+            border-color: transparent var(--white) transparent transparent;
+        }
+
+        @keyframes motionSlideIn {
+            0% { opacity: 0; transform: translateX(-30px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes motionZoomIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .gallery-section { max-width: 80rem; margin: 0 auto; padding: 4rem 1.25rem; }
+        .gallery-grid { margin: 2.5rem auto 0 auto; display: grid; max-width: 56rem; gap: 1.25rem; }
+        .gallery-item { overflow: hidden; border-radius: 1rem; border: 1px solid var(--border-color); background-color: var(--white); }
+        .gallery-item img { height: 26rem; width: 100%; object-fit: cover; display: block; }
+        .gallery-bottom-desc { margin-top: 1.25rem; text-align: center; font-size: 0.875rem; color: #777; }
+
+        .qa-container { max-width: 780px; margin: 0 auto; padding: 50px 20px; }
+        .accordion { margin-top: 15px; }
+        .accordion-item { border-bottom: 1px solid var(--border-color); }
+        .accordion-header { width: 100%; padding: 18px 35px 18px 0; position: relative; background: none; border: none; text-align: left; font-size: 16px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--text-dark); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; transition: color 0.3s; }
+        .accordion-header:hover { color: var(--primary-gold); }
+        .accordion-header span { color: var(--primary-gold); font-size: 18px; font-weight: 600; position: absolute; right: 0; top: 50%; transform: translateY(-50%); transition: transform 0.3s; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1); color: #666; font-size: 15px; }
+        .accordion-content p { padding-bottom: 16px; line-height: 1.6; }
+
+        .booking-section { padding: 60px 5%; background: var(--white); text-align: center; border-top: 1px solid var(--border-color); }
+        .booking-box { max-width: 520px; margin: 15px auto; background: var(--white); border: 1px solid var(--border-color); padding: 30px; border-radius: 16px; text-align: left; box-shadow: 0 8px 24px rgba(0,0,0,0.03); }
+        .booking-form-group { margin-bottom: 20px; }
+        .booking-form-group label { display: block; font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+        .booking-form-group input, .booking-form-group select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-color); font-size: 15px; background: var(--white); color: var(--text-dark); outline: none; transition: border-color 0.3s, box-shadow 0.3s; }
+        .booking-form-group input:focus, .booking-form-group select:focus { border-color: var(--primary-gold); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15); }
+
+        #tray-selectors-container { margin: 10px 0; padding: 16px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 10px; }
+        .tray-group { margin-bottom: 12px; }
+        .tray-group:last-child { margin-bottom: 0; }
+        .tray-group label { font-size: 13.5px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; display: block; }
+        .tray-group select { padding: 10px; font-size: 14px; background: var(--white); border-radius: 8px; border: 1px solid var(--border-color); width: 100%; }
+        #check-result { margin-top: 16px; font-size: 14.5px; text-align: center; }
+
+        footer { background-color: #FAF6EE; color: var(--text-dark); padding: 35px 5%; text-align: center; border-top: 1px solid var(--border-color); }
+        .footer-content { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .footer-info { font-size: 14px; font-weight: 600; color: var(--footer-text); letter-spacing: 0.3px; }
+        .footer-copyright { font-size: 12.5px; color: var(--footer-text); letter-spacing: 0.3px; }
+
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: var(--white); padding: 12px 20px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35); z-index: 1000; display: flex; align-items: center; gap: 8px; font-size: 14.5px; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.03); }
+        .whatsapp-text { display: inline; }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 5%;
+                min-height: auto;
+            }
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin: 0 auto;
+            }
+            .hero-content p {
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-image-wrapper {
+                margin-top: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle-btn { display: block; }
+            nav { display: none; }
+            .hero-content h1 { font-size: 30px; line-height: 1.25; }
+            .hero-content p { font-size: 15px; margin-bottom: 20px; }
+            
+            /* 针对 Tasting Box 模块：手机端单屏充满并居中精简，图片适当放大 */
+            .merch-section { 
+                padding: 30px 4% !important; 
+                margin: 15px 0 !important; 
+                min-height: 85vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .merch-grid { 
+                grid-template-columns: 1fr; 
+                text-align: center; 
+                gap: 14px; 
+            }
+            .merch-image img { 
+                max-width: 250px !important; /* 这里将图片从 190px 放大到 250px */
+                margin: 0 auto; 
+                border-radius: 14px; 
+            }
+            .merch-content { 
+                display: flex; 
+                flex-direction: column; 
+                align-items: center; 
+            }
+            .merch-content h3 { 
+                font-size: 20px !important; 
+                margin-bottom: 6px !important; 
+            }
+            .merch-content p { 
+                font-size: 13.5px !important; 
+                margin-bottom: 12px !important; 
+            }
+            .merch-content .badge { 
+                margin-bottom: 6px !important; 
+                font-size: 10px !important; 
+                padding: 3px 8px !important; 
+            }
+
+            .container { padding: 30px 4%; }
+            
+            .section-title {
+                font-size: 21px !important;
+                margin-bottom: 6px !important;
+            }
+            .section-desc {
+                font-size: 13.5px !important;
+                margin-bottom: 22px !important;
+            }
+            
+            .packages-grid { 
+                display: flex; 
+                flex-direction: row; 
+                gap: 14px; 
+                overflow-x: auto; 
+                padding: 10px 4px 20px 4px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+            }
+            .packages-grid::-webkit-scrollbar {
+                height: 4px;
+            }
+            .packages-grid::-webkit-scrollbar-thumb {
+                background: var(--border-color);
+                border-radius: 4px;
+            }
+            .package-card { 
+                flex: 0 0 78%; 
+                max-width: 280px;
+                padding: 22px 18px; 
+                scroll-snap-align: center; 
+                box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            }
+            .package-card .price { font-size: 22px; margin-bottom: 12px; }
+            .pkg-top-title { font-size: 12px; }
+            .package-features-list li { font-size: 13.5px; margin-bottom: 8px; padding-left: 14px; }
+            .popular-badge { font-size: 10px; padding: 3px 10px; top: -11px; }
+            .select-pkg-btn { padding: 8px 18px; font-size: 13.5px; width: 100%; text-align: center; }
+
+            .info-grid { 
+                display: flex; 
+                flex-direction: row; 
+                gap: 14px; 
+                overflow-x: auto; 
+                padding: 10px 4px 20px 4px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+            }
+            .info-grid::-webkit-scrollbar {
+                height: 4px;
+            }
+            .info-grid::-webkit-scrollbar-thumb {
+                background: var(--border-color);
+                border-radius: 4px;
+            }
+            .info-card { 
+                flex: 0 0 78%; 
+                max-width: 280px;
+                padding: 20px 18px; 
+                scroll-snap-align: center; 
+                box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            }
+            .info-card h4 { font-size: 15px; white-space: normal; }
+            .info-card p { font-size: 13.5px; line-height: 1.5; }
+            .price-tag { font-size: 12.5px; }
+            .note { font-size: 10.5px; }
+
+            .features-grid { 
+                grid-template-columns: 1fr; 
+                gap: 12px; 
+                margin-bottom: 25px; 
+            }
+            .feature-card { 
+                padding: 16px 18px; 
+            }
+            .feature-card h4 { 
+                font-size: 16px; 
+                margin-bottom: 8px; 
+            }
+            .feature-card ul li { 
+                font-size: 13.5px; 
+                margin-bottom: 6px; 
+            }
+
+            .addons-container { grid-template-columns: 1fr; gap: 12px; }
+            
+            /* 针对 Meet Mello & Our Live Cart 模块：手机端单屏充满 */
+            .ip-showcase-section { 
+                padding: 30px 4% !important; 
+                margin: 15px 4% !important; 
+                min-height: 85vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            .ip-showcase-section .section-title {
+                font-size: 21px !important;
+            }
+            .ip-showcase-section .section-desc {
+                font-size: 13px !important;
+                margin-bottom: 12px !important;
+            }
+            .ip-content { 
+                flex-direction: column; 
+                gap: 12px; 
+                align-items: center; 
+                margin-top: 5px !important;
+            }
+            .video-container { 
+                max-width: 170px !important; 
+                margin: 0 auto; 
+                border-radius: 14px; 
+            }
+            
+            .ip-speech { 
+                max-width: 100%; 
+                text-align: center; 
+                padding: 14px 16px;
+                font-size: 13.5px;
+            }
+            .ip-speech::before {
+                left: 50%;
+                top: -9px;
+                transform: translateX(-50%);
+                border-width: 0 9px 9px 9px;
+                border-color: transparent transparent var(--white) transparent;
+            }
+
+            .whatsapp-float { padding: 12px; border-radius: 50%; }
+            .whatsapp-text { display: none; }
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .gallery-item img { height: 26rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="logo-text">mello scoop</a>
+        <button class="menu-toggle-btn" onclick="document.getElementById('mobileDrawer').classList.toggle('active')">☰</button>
+        <nav>
+            <a href="#packages">Packages</a>
+            <a href="#flavors">Flavors</a>
+            <a href="#merchandise">Tasting Box</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#faq">FAQ</a>
+            <a href="#booking" style="color:var(--primary-gold);">Check Date</a>
+        </nav>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#packages" onclick="toggleMenu()">Packages</a>
+        <a href="#flavors" onclick="toggleMenu()">Flavors</a>
+        <a href="#merchandise" onclick="toggleMenu()">Tasting Box</a>
+        <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+        <a href="#faq" onclick="toggleMenu()">FAQ</a>
+        <a href="#booking" onclick="toggleMenu()">Check Date</a>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="subtitle">Penang's live-scoop dessert cart</span>
+            <h1>The Perfect Scoop for Your Special Event</h1>
+            <p>Perfect for Weddings, Birthdays & Corporate Events. Bring the ultimate live-scoop tiramisu experience to delight your guests with elegance.</p>
+            <a href="#booking" class="btn">Check Availability</a>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="https://baranbakery.com/wp-content/uploads/2024/05/Tiramisu-11-683x1024.jpg" alt="Delicious Tiramisu">
+        </div>
+    </section>
+
+    <div class="container" id="packages">
+        <h2 class="section-title">Package Options</h2>
+        <p class="section-desc">Select the ideal tier tailored to your guest headcount</p>
+
+        <div class="packages-grid">
+            <div class="package-card">
+                <div>
+                    <div class="pkg-top-title">Package A</div>
+                    <div class="price">RM 1,300</div>
+                    <ul class="package-features-list">
+                        <li>100 pax capacity</li>
+                        <li>2 trays handcrafted tiramisu</li>
+                        <li>Suitable for 80–100 guests</li>
+                    </ul>
+                </div>
+                <div class="select-btn-wrapper">
+                    <a href="#booking" class="select-pkg-btn" onclick="selectPackage('A')">Select</a>
+                </div>
+            </div>
+
+            <div class="package-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <div>
+                    <div class="pkg-top-title">Package B</div>
+                    <div class="price">RM 1,850</div>
+                    <ul class="package-features-list">
+                        <li>150 pax capacity</li>
+                        <li>3 trays handcrafted tiramisu</li>
+                        <li>Suitable for 120–150 guests</li>
+                    </ul>
+                </div>
+                <div class="select-btn-wrapper">
+                    <a href="#booking" class="select-pkg-btn" onclick="selectPackage('B')">Select</a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div>
+                    <div class="pkg-top-title">Package C</div>
+                    <div class="price">RM 2,400</div>
+                    <ul class="package-features-list">
+                        <li>200 pax capacity</li>
+                        <li>4 trays handcrafted tiramisu</li>
+                        <li>Suitable for 160–200 guests</li>
+                    </ul>
+                </div>
+                <div class="select-btn-wrapper">
+                    <a href="#booking" class="select-pkg-btn" onclick="selectPackage('C')">Select</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="flavors" style="padding-top: 10px;">Flavor Selection</h2>
+        <p class="section-desc">Choose your preferred style for the celebration</p>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <div>
+                    <div class="info-card-header">
+                        <h4>Classic Alcoholic</h4>
+                    </div>
+                    <p>Crafted with espresso, coffee liqueur, and Irish cream. Rich and aromatic.</p>
+                </div>
+                <p class="note">* Authentic Italian flavor profile.</p>
+            </div>
+            <div class="info-card">
+                <div>
+                    <div class="info-card-header">
+                        <h4>Alcohol-Free</h4>
+                    </div>
+                    <p>Zero alcohol, made with natural vanilla extract and Mandheling coffee.</p>
+                </div>
+                <p class="note">* Safe for pregnant women, kids & all guests.</p>
+            </div>
+            <div class="info-card featured">
+                <div>
+                    <div class="info-card-header">
+                        <h4 style="color: var(--primary-gold);"><span style="color: var(--primary-gold); font-size: 14px; margin-right: 3px;">★</span> Premium Pistachio</h4>
+                        <span class="price-tag">+RM 220 / Tray</span>
+                    </div>
+                    <p>Creamy mascarpone cream blended with 100% premium pistachio paste, topped with pistachio crunch.</p>
+                </div>
+                <p class="note">* Rich and decadent nutty profile.</p>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <h4>All Packages Include:</h4>
+                <ul>
+                    <li>Handcrafted live-scoop tiramisu service</li>
+                    <li>1 dedicated service staff for 2 hours</li>
+                    <li>Serving cups, spoons & napkins</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h4>Complimentary Services:</h4>
+                <ul>
+                    <li>French-inspired white elegant dessert cart with warm LED spotlights</li>
+                    <li>Standard white & green floral decor setup</li>
+                    <li>Custom stickers for dessert cups (initials / date)</li>
+                    <li>Delivery, on-site setup & cleanup within selected areas in Penang. Additional delivery surcharge may apply depending on event location.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="padding-top: 10px; font-size: 27px;">Optional Add-Ons</h2>
+        <div class="addons-container" style="margin-top: 15px;">
+            <div class="addon-item">
+                <div>
+                    <strong>Customized Mirror Welcome Sign</strong>
+                    <p class="note" style="margin: 2px 0 0 0;">Vintage arch/pebble mirror, stand & callig. (Rental)</p>
+                </div>
+                <span>+ RM 150</span>
+            </div>
+            <div class="addon-item">
+                <div>
+                    <strong>Extra Service Hour</strong>
+                    <p class="note" style="margin: 2px 0 0 0;">Extend on-site service and display time</p>
+                </div>
+                <span>+ RM 100 / hr</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="merch-section" id="merchandise">
+        <div class="merch-grid">
+            <div class="merch-image">
+                <img src="https://raw.githubusercontent.com/nicol8822/imageandvideo/refs/heads/main/IMG-1513.png" alt="Mello Scoop Tasting Box">
+            </div>
+            <div class="merch-content">
+                <span class="badge">Limited Preorder</span>
+                <h3>Tasting Box Available for Preorder</h3>
+                <p>Not sure which flavor to choose? Try our signature tiramisu flavors at home before your big day!</p>
+                <a href="https://wa.me/601112998136?text=Hello%20mello%20scoop,%20I%20would%20like%20to%20preorder%20the%20tasting%20box!" target="_blank" class="btn">Preorder Tasting Box</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Mello & Our Live Cart 模块 -->
+    <section class="ip-showcase-section" id="cart-service">
+        <h2 class="section-title">Meet Mello & Our Live Cart</h2>
+        <p class="section-desc">Bringing whimsy, cuteness, and interactive gourmet dessert to your venue</p>
+        
+        <div class="ip-content">
+            <div class="video-container"> 
+                <video id="melloVideo" 
+                       src="https://raw.githubusercontent.com/nicol8822/imageandvideo/491b06c8f8dd68af16c4e70ac382d23809f6ecba/%E7%94%BB%E9%9D%A2%E4%B8%AD%E7%9A%84%E7%94%9F%E7%89%A9%E4%BB%A5%E5%B9%B3%E7%A8%B3%E8%87%AA%E7%84%B6%E7%9A%84%E9%80%9F%E5%BA%A6%EF%BC%8C%E5%BF%AB%E9%80%9F%E9%A1%BA%E6%BB%91%E5%9C%B0%E5%B0%86%E8%84%91%E8%A2%8B%E4%BB%8E%E5%B7%A6%E8%BD%AC%E5%88%B0%E5%8F%B3%EF%BC%8C%E5%8A%A8.mp4" 
+                       autoplay 
+                       muted 
+                       loop 
+                       playsinline 
+                       webkit-playsinline
+                       style="width: 100%; display: block;">
+                </video>
+            </div>
+            <div class="ip-speech">
+                <p><strong>✨ Hello sweet tooth!</strong> I'm Mello, your master taster. Come experience the live-scooped tiramisu served straight from our dessert cart!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">Live Scoop Experience</h2>
+        <p class="section-desc">A closer look at our freshly scooped, velvety smooth signature tiramisu setup</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://raw.githubusercontent.com/nicol8822/imageandvideo/c7e737d7242be7cadf2227d787b715feccd425cb/IMG-1517.png" alt="Live Scoop Setup Experience 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://raw.githubusercontent.com/nicol8822/imageandvideo/refs/heads/main/IMG-0659.png" alt="Live Scoop Setup Experience 2">
+            </div>
+        </div>
+        <p class="gallery-bottom-desc">
+            Freshly scooped, velvety smooth signature tiramisu
+        </p>
+    </section>
+
+    <section class="qa-container" id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Everything you need to know about our Live Scoop service</p>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">What does the live scoop cart service include? <span>+</span></button>
+                <div class="accordion-content"><p>We provide professional staff equipped with our custom dessert cart and freshly prepared tiramisu directly to your event venue, delivering an immersive live-scoop experience for your guests.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">How far in advance should we book the tiramisu cart? <span>+</span></button>
+                <div class="accordion-content"><p>We recommend placing your order at least 2–3 weeks in advance to secure your preferred date, but early booking is suggested to secure your spot!</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">How do I confirm my final order and booking date? <span>+</span></button>
+                <div class="accordion-content"><p>Once you select your date and check availability, you can contact us directly via the WhatsApp button at the bottom right to pay the deposit and confirm your booking.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Is the deposit refundable if the event is cancelled? <span>+</span></button>
+                <div class="accordion-content"><p>Deposits are only refundable if cancellation is requested within 1 week after you placed your order. After this 1-week period, deposits become strictly non-refundable.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">What payment methods do you accept? <span>+</span></button>
+                <div class="accordion-content"><p>A 50% deposit is required via TNG or bank transfer to secure your event date. The remaining balance must be settled 1–2 days prior to the event.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">What is the space requirement for setting up the live scoop cart? <span>+</span></button>
+                <div class="accordion-content"><p>Our dessert cart is compact and typically requires an area of approximately 1.8m x 1.2m, making it flexible for both indoor hotel ballrooms and outdoor garden venues.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Do your service staff handle the serving process? <span>+</span></button>
+                <div class="accordion-content"><p>Yes! Our service crew will take care of setup and serving throughout the event.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Is electricity required for the dessert cart setup? <span>+</span></button>
+                <div class="accordion-content"><p>Yes. A standard power outlet is required to power the illuminated logo and canopy lights. Please ensure a power point is available near the setup area.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Can we customize the cup stickers for our wedding theme? <span>+</span></button>
+                <div class="accordion-content"><p>Yes! Custom stickers for dessert cups featuring your initials and event date are included as part of our complimentary services. You can choose from our romantic floral or minimalist design references.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Is delivery and setup included? <span>+</span></button>
+                <div class="accordion-content"><p>Yes! Complimentary delivery and setup are included for events in Butterworth, Perai, and Bukit Mertajam. For events outside these areas, a delivery surcharge may apply depending on the event location. We’ll confirm the exact fee with you before booking.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+        <h2 class="section-title">Check Date & Secure Booking</h2>
+        <p class="section-desc">Pick your weekend event date, select your package, and configure tray flavors</p>
+        
+        <div class="booking-box">
+            <div class="booking-form-group">
+                <label for="booking-date">Event Date (Weekends Only)</label>
+                <input type="date" id="booking-date" onchange="validateWeekend(this)">
+            </div>
+
+            <div class="booking-form-group">
+                <label for="select-package">Preferred Package</label>
+                <select id="select-package" onchange="updateTraySelectors()">
+                    <option value="" disabled selected>-- Select a Package --</option>
+                    <option value="A" data-price="1300" data-trays="2">Package A (RM 1,300 - 100 pax - 2 Trays)</option>
+                    <option value="B" data-price="1850" data-trays="3">Package B (RM 1,850 - 150 pax - 3 Trays) - Most Popular</option>
+                    <option value="C" data-price="2400" data-trays="4">Package C (RM 2,400 - 200 pax - 4 Trays)</option>
+                </select>
+            </div>
+
+            <div class="booking-form-group">
+                <label>Flavor Selection per Tray</label>
+                <div id="tray-selectors-container">
+                    <p style="font-size: 14.5px; color: #888; text-align: center; margin: 5px 0;">Please select a package first</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="checkAvailability()">Check Availability</button>
+            </div>
+
+            <div id="check-result"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">Live-Scoop Dessert Cart · Penang, Malaysia</div>
+            <div class="footer-copyright">© 2026 HELLO MELLO ENTERPRISE (202603201394 / KT0618534-U). All rights reserved.</div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/601112998136?text=Hello%20mello%20scoop,%20I%20would%20like%20to%20inquire%20about%20booking%20the%20tiramisu%20cart!" class="whatsapp-float" target="_blank" aria-label="WhatsApp Us">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        <span class="whatsapp-text">WhatsApp Us</span>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const video = document.getElementById('melloVideo');
+            if (video) {
+                video.play().catch(error => {
+                    console.log("Autoplay was prevented:", error);
+                });
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('booking-date');
+            if(dateInput) dateInput.setAttribute('min', today);
+        });
+
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                btn.querySelector('span').innerText = "+";
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                btn.querySelector('span').innerText = "-";
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById('mobileDrawer').classList.toggle('active');
+        }
+
+        function selectPackage(pkgValue) {
+            const packageSelect = document.getElementById('select-package');
+            if (packageSelect) {
+                packageSelect.value = pkgValue;
+                updateTraySelectors();
+            }
+        }
+
+        function validateWeekend(input) {
+            const val = input.value;
+            const resultDiv = document.getElementById('check-result');
+            if (!val) return;
+            
+            const selectedDate = new Date(val);
+            const dayOfWeek = selectedDate.getDay();
+
+            if (dayOfWeek !== 0 && dayOfWeek !== 6) {
+                resultDiv.style.color = "#d32f2f";
+                resultDiv.innerText = "⚠️ Weekdays are not available for booking. Please select a Saturday or Sunday.";
+                input.value = "";
+            } else {
+                resultDiv.innerText = "";
+            }
+        }
+
+        function updateTraySelectors() {
+            const packageSelect = document.getElementById('select-package');
+            const container = document.getElementById('tray-selectors-container');
+            const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+            
+            container.innerHTML = "";
+            const resultDiv = document.getElementById('check-result');
+            if(resultDiv) resultDiv.innerHTML = "";
+
+            if (!selectedOption || !selectedOption.dataset.trays) return;
+
+            const trayCount = parseInt(selectedOption.dataset.trays);
+
+            for (let i = 1; i <= trayCount; i++) {
+                const group = document.createElement('div');
+                group.className = 'tray-group';
+                
+                const label = document.createElement('label');
+                label.innerText = `Tray ${i} Flavor`;
+                
+                const select = document.createElement('select');
+                select.className = 'tray-flavor-select';
+                select.onchange = calculateTotal;
+                
+                select.innerHTML = `
+                    <option value="Classic Alcoholic">Classic Alcoholic</option>
+                    <option value="Alcohol-Free">Alcohol-Free</option>
+                    <option value="Premium Pistachio">★ Premium Pistachio (+RM220)</option>
+                `;
+                
+                group.appendChild(label);
+                group.appendChild(select);
+                container.appendChild(group);
+            }
+            
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const packageSelect = document.getElementById('select-package');
+            const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+            if (!selectedOption || !selectedOption.dataset.price) return { base: 0, pistachioCount: 0, total: 0 };
+
+            const basePrice = parseInt(selectedOption.dataset.price);
+            const flavorSelects = document.querySelectorAll('.tray-flavor-select');
+            
+            let pistachioCount = 0;
+            flavorSelects.forEach(sel => {
+                if (sel.value === 'Premium Pistachio') {
+                    pistachioCount++;
+                }
+            });
+
+            const pistachioUpgradeTotal = pistachioCount * 220;
+            const estimatedTotal = basePrice + pistachioUpgradeTotal;
+
+            return {
+                packageName: selectedOption.text.split(' - ')[0],
+                basePrice,
+                pistachioCount,
+                pistachioUpgradeTotal,
+                estimatedTotal
+            };
+        }
+
+        function checkAvailability() {
+            const dateInput = document.getElementById('booking-date').value;
+            const packageSelect = document.getElementById('select-package');
+            const resultDiv = document.getElementById('check-result');
+            
+            if(!dateInput) {
+                resultDiv.style.color = "#d32f2f";
+                resultDiv.innerText = "Please select a valid weekend event date first!";
+                return;
+            }
+
+            const fullyBookedDates = ["2026-06-13", "2026-08-15", "2026-11-01"];
+
+            if (fullyBookedDates.includes(dateInput)) {
+                resultDiv.style.color = "#d32f2f";
+                resultDiv.innerHTML = `❌ Sorry! Date <strong>${dateInput}</strong> is fully booked.`;
+                return;
+            }
+
+            if(!packageSelect.value) {
+                resultDiv.style.color = "#d32f2f";
+                resultDiv.innerText = "Please select a package first!";
+                return;
+            }
+
+            const calc = calculateTotal();
+            const flavorSelects = document.querySelectorAll('.tray-flavor-select');
+            let flavorSummary = [];
+            flavorSelects.forEach((sel, idx) => {
+                flavorSummary.push(`Tray ${idx + 1}: ${sel.value}`);
+            });
+
+            const messageString = `Hi mello scoop, I would like to book for date: ${dateInput}, Package: ${calc.packageName}, Flavors: [${flavorSummary.join(', ')}], Estimated Total: RM ${calc.estimatedTotal}. Is it available?`;
+            const waMessage = encodeURIComponent(messageString);
+
+            let breakdownHtml = `🎉 Good news! Date <strong>${dateInput}</strong> is available!<br>`;
+            breakdownHtml += `<div style="font-size: 14.5px; color: #555; background: #fff; padding: 12px; border-radius: 8px; margin: 10px 0; text-align: left; border: 1px solid var(--border-color);">`;
+            breakdownHtml += `<strong>Selected Summary:</strong><br>`;
+            breakdownHtml += `• Package: RM ${calc.basePrice}<br>`;
+            if (calc.pistachioCount > 0) {
+                breakdownHtml += `• Premium Pistachio Upgrade: ${calc.pistachioCount} × RM220 = +RM${calc.pistachioUpgradeTotal}<br>`;
+            }
+            breakdownHtml += `• <strong>Estimated Total: RM ${calc.estimatedTotal}</strong><br>`;
+            breakdownHtml += `</div>`;
+            breakdownHtml += `<a href="https://wa.me/601112998136?text=${waMessage}" target="_blank" class="btn" style="padding: 10px 22px; font-size: 15.5px;">Secure Slot via WhatsApp</a>`;
+
+            resultDiv.style.color = "#2e7d32";
+            resultDiv.innerHTML = breakdownHtml;
+        }
+    </script>
+</body>
+</html>
